@@ -7,11 +7,12 @@
 #include <iostream>
 #include <sstream>
 #include <cctype>
+#include <limits>
 
 class RPN {
 private:
 	// ex01で使用する唯一のコンテナ（LIFO特性を利用）
-	std::stack<int> _stack;
+	std::stack<long> _stack;
 
 	// ヘルパー関数群（カプセル化のためprivate）
 	bool isOperator(const std::string& token) const;

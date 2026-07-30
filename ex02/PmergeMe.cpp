@@ -226,7 +226,7 @@ void PmergeMe::execute(int argc, char** argv) {
 	sortVector(vecInput);
 	gettimeofday(&endVec, NULL);
 	long timeVec = (endVec.tv_sec - startVec.tv_sec) * 1000000 + (endVec.tv_usec - startVec.tv_usec);
-	// int comparisonsVec = PmergeMe::comparisonCount; // Vectorでの比較回数を保存
+	int comparisonsVec = PmergeMe::comparisonCount; // Vectorでの比較回数を保存
 
 	// --- Dequeの計測 ---
 	PmergeMe::comparisonCount = 0; // Dequeのソート前にカウントをリセット
@@ -236,7 +236,7 @@ void PmergeMe::execute(int argc, char** argv) {
 	sortDeque(deqInput);
 	gettimeofday(&endDeq, NULL);
 	long timeDeq = (endDeq.tv_sec - startDeq.tv_sec) * 1000000 + (endDeq.tv_usec - startDeq.tv_usec);
-	// int comparisonsDeq = PmergeMe::comparisonCount; // Dequeでの比較回数を保存
+	int comparisonsDeq = PmergeMe::comparisonCount; // Dequeでの比較回数を保存
 
 	// --- 結果の出力 ---
 	std::cout << "After:  ";
@@ -251,6 +251,6 @@ void PmergeMe::execute(int argc, char** argv) {
 			  << " elements with std::deque  : " << timeDeq << " us" << std::endl;
 
 	// （比較回数の表示）
-	// std::cout << "[Debug] Comparisons made (Vector): " << comparisonsVec << std::endl;
-	// std::cout << "[Debug] Comparisons made (Deque):  " << comparisonsDeq << std::endl;
+	std::cout << "[Debug] Comparisons made (Vector): " << comparisonsVec << std::endl;
+	std::cout << "[Debug] Comparisons made (Deque):  " << comparisonsDeq << std::endl;
 }

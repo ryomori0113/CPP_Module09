@@ -34,12 +34,12 @@ void RPN::performOperation(const std::string& op) {
 	}
 
 	// LIFOなので、最初に取り出したものが右辺、次が左辺
-	int right = _stack.top();
+	long right = _stack.top();
 	_stack.pop();
-	int left = _stack.top();
+	long left = _stack.top();
 	_stack.pop();
 
-	int result = 0;
+	long result = 0;
 
 	// 演算子ごとの計算処理
 	if (op == "+") {
@@ -54,6 +54,10 @@ void RPN::performOperation(const std::string& op) {
 			throw ErrorException();
 		}
 		result = left / right;
+	}
+
+	if (result < std::numeric_limits<int>::min() || result > std::numeric_limits<int>::max()) {
+		throw ErrorException();
 	}
 
 	// 計算結果をスタックに戻す

@@ -49,16 +49,24 @@ bool BitcoinExchange::isValidDate(const std::string& date) const {
 
 // 入力値の妥当性 (0〜1000の範囲)
 bool BitcoinExchange::isValidInputValue(const std::string& valueStr, double& outValue) const {
-
-	if (valueStr.empty()) return false;
+	if (valueStr.empty()) {
+		std::cerr << "Error: empty input value." << std::endl;
+		return false;
+	}
 
 	char* endptr;
 	double val = std::strtod(valueStr.c_str(), &endptr);
 
-	if (endptr == valueStr.c_str()) return false;
+	if (endptr == valueStr.c_str()) {
+		std::cerr << "Error: not a valid number." << std::endl;
+		return false;
+	}
 
 	// 文字列の末尾まで正常に変換できたか確認
-	if (*endptr != '\0') return false; 
+	if (*endptr != '\0') {
+		std::cerr << "Error: extra characters in input value." << std::endl;
+		return false;
+	}
 
 	if (val < 0) {
 		std::cerr << "Error: not a positive number." << std::endl;
@@ -113,7 +121,12 @@ void BitcoinExchange::processInput(const std::string& inputPath) const {
 	}
 
 	std::string line;
+	const std::string header = "date | value";
 	std::getline(file, line); // 1行目(date | value)をスキップ
+	if (header != line) {
+		std::cerr << "Error: invalid header => " << line << std::endl;
+		return;
+	}
 
 	while (std::getline(file, line)) {
 		size_t delimPos = line.find(" | ");
